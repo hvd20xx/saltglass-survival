@@ -1,5 +1,5 @@
-// Saltglass entrypoint (Node 22, standard library only): copies game/ and screenshots/ to /output
-// and writes /output/dossier.json deterministically using the unchanged vendor/makefun-game.ts.
+// Saltglass submission entrypoint (Node 22, standard library only): copies static game/ and screenshots/
+// to /output and writes deterministic /output/dossier.json via unchanged vendor/makefun-game.ts.
 
 import { chmodSync, cpSync, existsSync, lstatSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -46,6 +46,12 @@ const caps: DossierCaps = {
 };
 
 try {
+  const shotFiles = existsSync(join(out, 'screenshots'))
+    ? readdirSync(join(out, 'screenshots')).filter((name) => !name.startsWith('.'))
+    : [];
+  if (shotFiles.length < 3 || shotFiles.length > 4) {
+    throw new DossierError(`expected 3 or 4 screenshots in /output/screenshots, found ${shotFiles.length}`, 'screenshots.max');
+  }
   const dossierBytes = buildDossier(out, caps);
   writeFileSync(join(out, 'dossier.json'), dossierBytes);
   setTreePermissions(join(out, 'game'));

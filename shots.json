@@ -2,21 +2,21 @@
   {
     "name": "01-hero.jpg",
     "query": "?shot=hero&seed=42026",
-    "description": "Hero view at dusk-to-storm transition showing the survivor, Health/Hunger/Hydration HUD, objectives, hotbar, built Brazier Beacon and Dew Condenser, pickups, and Glass-Stalker plus Dune Beetle threats."
+    "description": "Cover view at dusk Glass-Storm arrival across Alkali Flats, Brine Pools, and Silica Crags showing the hooded Nomad Survivor, Health/Hunger/Thirst + Thermal Barometer HUD, Day 2 clock, 8-slot hotbar, Objectives, Brazier Beacon, Shade Condenser, Salt Bastion, Solar Prism laser hitting a Shard-Wurm, fleeing Glass-Stalker, Dune Scarab, and a forked Glass-Lightning bolt fusing Storm Fulgurite."
   },
   {
     "name": "02-night.jpg",
     "query": "?shot=night&seed=42026",
-    "description": "Nocturnal Glass-Storm showing the dynamic darkness mask, warm Brazier Beacon shelter, fleeing Glass-Stalker, and Arc Ward lightning combat."
+    "description": "Midnight Glass-Storm siege showing the offscreen darkness mask, warm Brazier Beacon sanctuary forcing a Glass-Stalker to flee, Arc Pylon lightning combat, Mirage Wisp, lightning telegraph ring, and Prismatic Lance cleave."
   },
   {
     "name": "03-build.jpg",
     "query": "?shot=build&seed=42026",
-    "description": "Crafting workbench drawer and grid-snapped building ghost preview placing an Arc Ward beside an existing Brazier and Dew Condenser."
+    "description": "Artisan Forge crafting menu alongside grid-snapped Build Mode showing a valid green Solar Prism ghost preview and blueprint bar beside a built Brazier Beacon, Shade Condenser, and Salt Bastion."
   },
   {
     "name": "04-day.jpg",
     "query": "?shot=day&seed=42026",
-    "description": "Scorching daytime gathering on the Sunken Oasis and Silica Ridge border, harvesting Silica Spires with particles, pickups, and a patrolling Dune Beetle."
+    "description": "Scorching midday Heatwave gathering on the Sunken Oasis and Brine Pools border under a Shade Condenser canopy, mining a Silica Spire with bouncing pickups, Oasis Fig Palms, Brine Geyser, and patrolling threats."
   }
 ]

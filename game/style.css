@@ -1,13 +1,13 @@
-/* Saltglass offline stylesheet: desert-brass & obsidian HUD theme, zero external assets. */
+/* Saltglass offline stylesheet: desert-brass & obsidian survival UI, zero external fonts or assets. */
 :root {
-  --bg-obsidian: #0c101b;
-  --panel-dark: rgba(13, 18, 30, 0.90);
-  --panel-border: #d9a05b;
+  --bg-obsidian: #0a0e18;
+  --panel-dark: rgba(10, 14, 24, 0.94);
+  --panel-border: #e5a952;
   --text-ivory: #f8f2e4;
-  --text-muted: #b8b09c;
+  --text-muted: #cbd5e1;
   --accent-amber: #ff9f1c;
   --accent-cyan: #2ec4b6;
-  --accent-crimson: #e63946;
+  --accent-crimson: #ff4d6d;
   --accent-green: #52b788;
 }
 
@@ -45,7 +45,7 @@ body {
 .sg-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(8, 11, 20, 0.72);
+  background: rgba(6, 10, 18, 0.74);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -54,21 +54,21 @@ body {
 
 .sg-panel {
   background: var(--panel-dark);
-  border: 2px solid var(--panel-border);
+  border: 2.5px solid var(--panel-border);
   border-radius: 14px;
-  padding: 24px 28px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  padding: 22px 26px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(255, 209, 102, 0.18);
   color: var(--text-ivory);
   max-width: 92vw;
 }
 
 .sg-title-hero {
-  width: 680px;
+  width: 700px;
   text-align: center;
 }
 
 .sg-title-hero h1 {
-  font-size: 56px;
+  font-size: 58px;
   letter-spacing: 8px;
   color: #ffd166;
   text-shadow: 0 4px 18px rgba(255, 159, 28, 0.45);
@@ -76,10 +76,10 @@ body {
 }
 
 .sg-tagline {
-  font-size: 18px;
-  color: var(--accent-cyan);
+  font-size: 17px;
+  color: #72efdd;
   margin-bottom: 18px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .sg-controls-grid {
@@ -88,7 +88,7 @@ body {
   gap: 8px 18px;
   text-align: left;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(217, 160, 91, 0.35);
+  border: 1px solid rgba(229, 169, 82, 0.38);
   border-radius: 10px;
   padding: 14px 18px;
   margin: 16px 0 22px;
@@ -97,12 +97,12 @@ body {
 
 .sg-key {
   display: inline-block;
-  background: #1d263b;
-  border: 1px solid #d9a05b;
+  background: #1b253b;
+  border: 1px solid #e5a952;
   color: #ffd166;
   padding: 2px 7px;
   border-radius: 5px;
-  font-weight: 700;
+  font-weight: 800;
   margin-right: 6px;
   font-size: 12px;
 }
@@ -116,14 +116,13 @@ body {
 
 .sg-btn {
   background: linear-gradient(180deg, #ff9f1c, #d97706);
-  color: #0c101b;
+  color: #0a0e18;
   border: 2px solid #ffd166;
   border-radius: 10px;
   padding: 12px 26px;
   font-size: 16px;
   font-weight: 800;
   cursor: pointer;
-  letter-spacing: 0.5px;
 }
 
 .sg-btn:hover {
@@ -131,13 +130,13 @@ body {
 }
 
 .sg-btn-secondary {
-  background: #1b2436;
+  background: #182235;
   color: var(--text-ivory);
-  border: 2px solid #6b7b94;
+  border: 2px solid #64748b;
 }
 
 .sg-craft-modal {
-  width: 760px;
+  width: 780px;
   pointer-events: auto;
 }
 
@@ -145,15 +144,15 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(217, 160, 91, 0.35);
-  padding-bottom: 10px;
-  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(229, 169, 82, 0.38);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .sg-modal-header h2 {
-  font-size: 24px;
+  font-size: 22px;
   color: #ffd166;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.4px;
 }
 
 .sg-recipe-grid {
@@ -169,51 +168,61 @@ body {
   justify-content: space-between;
   align-items: center;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(217, 160, 91, 0.3);
+  border: 1.5px solid rgba(229, 169, 82, 0.32);
   border-radius: 9px;
-  padding: 10px 12px;
+  padding: 9px 12px;
   gap: 10px;
 }
 
 .sg-recipe-card.ready {
-  border-color: var(--accent-green);
-  background: rgba(82, 183, 136, 0.12);
+  border-color: #80ed99;
+  background: rgba(82, 183, 136, 0.14);
 }
 
 .sg-recipe-name {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text-ivory);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.sg-cat-pill {
+  font-size: 10.5px;
+  background: rgba(255, 209, 102, 0.18);
+  color: #ffd166;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: 4px;
 }
 
 .sg-recipe-desc {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--text-muted);
   margin-top: 2px;
 }
 
 .sg-recipe-cost {
   font-size: 12px;
+  font-weight: 700;
   color: #ffd166;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
 .sg-craft-btn {
   padding: 7px 14px;
   font-size: 13px;
   border-radius: 7px;
-  border: 1px solid #ffd166;
+  border: 1.5px solid #ffd166;
   background: #ff9f1c;
-  color: #0c101b;
-  font-weight: 800;
+  color: #0a0e18;
+  font-weight: 900;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .sg-craft-btn:disabled {
-  background: #273043;
-  border-color: #465269;
-  color: #7c879c;
+  background: #243046;
+  border-color: #475569;
+  color: #94a3b8;
   cursor: not-allowed;
 }
 
@@ -225,7 +234,7 @@ body {
 }
 
 .sg-bag-slot {
-  background: rgba(20, 27, 45, 0.95);
+  background: rgba(18, 25, 42, 0.96);
   border: 2px solid #485670;
   border-radius: 8px;
   padding: 8px 6px;
@@ -244,39 +253,39 @@ body {
 
 .sg-bag-slot .name {
   font-size: 11px;
-  font-weight: 700;
-  color: var(--text-ivory);
+  font-weight: 800;
+  color: #ffffff;
 }
 
 .sg-bag-slot .count {
-  font-size: 12px;
-  font-weight: 800;
+  font-size: 12.5px;
+  font-weight: 900;
   color: #ffd166;
 }
 
 .sg-hud-actions {
   position: fixed;
-  top: 72px;
+  top: 86px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 8px;
+  gap: 7px;
   pointer-events: auto;
 }
 
 .sg-pill-btn {
-  background: rgba(13, 18, 30, 0.88);
+  background: rgba(10, 14, 24, 0.92);
   color: var(--text-ivory);
-  border: 2px solid #d9a05b;
+  border: 2px solid #e5a952;
   border-radius: 8px;
-  padding: 7px 12px;
-  font-size: 13px;
-  font-weight: 700;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 800;
   cursor: pointer;
 }
 
 .sg-pill-btn.active {
   background: #ff9f1c;
-  color: #0c101b;
+  color: #0a0e18;
   border-color: #ffd166;
 }

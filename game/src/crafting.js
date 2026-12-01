@@ -1,62 +1,66 @@
-// Crafting system validating material costs, upgrading tool tiers, and crafting structures/rations.
-// Satisfies bounty requirement: crafting menu with tool tiers and resource choices.
+// Crafting forge validating material trade-offs, unlocking 4 tool/weapon tiers, rations, and desert structures.
+// Satisfies bounty requirement: gathering that leads to crafting that answers dangers, spending resources wisely.
 
-(function initSaltglassCrafting(global) {
-  const SG = (global.SG = global.SG || {});
+import { ITEMS, RECIPES } from './config.js';
+import { countInventoryItem, addItemToInventory, removeItemFromInventory } from './inventory.js';
+import { playCraftSound } from './audio.js';
 
-  function canCraftRecipe(state, recipe) {
+export function canCraftRecipe(state, recipe) {
+  for (const [itemId, qty] of Object.entries(recipe.cost)) {
+    if (countInventoryItem(state.inventory, itemId) < qty) return false;
+  }
+  return true;
+}
+
+export function craftSelectedRecipe(state, recipeId) {
+  const recipe = RECIPES.find((r) => r.id === recipeId);
+  if (!recipe || !canCraftRecipe(state, recipe)) return false;
+
+  for (const [itemId, qty] of Object.entries(recipe.cost)) {
+    removeItemFromInventory(state.inventory, itemId, qty);
+  }
+
+  const added = addItemToInventory(state.inventory, recipe.out, recipe.qty);
+  if (added <= 0) {
     for (const [itemId, qty] of Object.entries(recipe.cost)) {
-      if (SG.INVENTORY.countItem(state.inventory, itemId) < qty) {
-        return false;
-      }
+      addItemToInventory(state.inventory, itemId, qty);
     }
-    return true;
+    state.floatingTexts.push({
+      x: state.player.x,
+      y: state.player.y - 30,
+      text: 'Pack Full!',
+      color: '#ff4d6d',
+      life: 1.0,
+    });
+    return false;
   }
 
-  function craftRecipe(state, recipeId) {
-    const recipe = SG.CONFIG.RECIPES.find((r) => r.id === recipeId);
-    if (!recipe || !canCraftRecipe(state, recipe)) return false;
-
-    for (const [itemId, qty] of Object.entries(recipe.cost)) {
-      SG.INVENTORY.removeItemFromInventory(state.inventory, itemId, qty);
-    }
-
-    const added = SG.INVENTORY.addItemToInventory(state.inventory, recipe.out, recipe.qty);
-    if (added <= 0) {
-      for (const [itemId, qty] of Object.entries(recipe.cost)) {
-        SG.INVENTORY.addItemToInventory(state.inventory, itemId, qty);
-      }
-      SG.RENDER.spawnFloatingText(state, state.player.x, state.player.y - 28, 'Inventory Full!', '#ef476f');
-      return false;
-    }
-
-    const outDef = SG.CONFIG.ITEMS[recipe.out];
-    if (outDef && outDef.kind === 'tool' && outDef.tier > state.stats.maxTier) {
-      state.stats.maxTier = outDef.tier;
-    }
-    if (outDef && outDef.kind === 'structure') {
-      state.build.selectedType = outDef.structureId;
-    }
-
-    state.stats.crafted += 1;
-    SG.AUDIO.playCraftSound();
-    SG.RENDER.spawnFloatingText(state, state.player.x, state.player.y - 30, `+${recipe.qty} ${outDef.short}`, '#ffd166');
-    return true;
+  const outDef = ITEMS[recipe.out];
+  if (outDef && outDef.kind === 'tool' && outDef.tier > state.stats.maxTier) {
+    state.stats.maxTier = outDef.tier;
+  }
+  if (outDef && outDef.kind === 'structure') {
+    state.build.selectedType = outDef.structureId;
   }
 
-  function formatRecipeCost(state, recipe) {
-    return Object.entries(recipe.cost)
-      .map(([itemId, qty]) => {
-        const have = SG.INVENTORY.countItem(state.inventory, itemId);
-        const label = SG.CONFIG.ITEMS[itemId]?.short || itemId;
-        return `${label} ${have}/${qty}`;
-      })
-      .join(' • ');
-  }
+  state.stats.crafted += 1;
+  playCraftSound();
+  state.floatingTexts.push({
+    x: state.player.x,
+    y: state.player.y - 32,
+    text: `Crafted ${outDef.short}!`,
+    color: '#ffd166',
+    life: 1.15,
+  });
+  return true;
+}
 
-  SG.CRAFTING = {
-    canCraftRecipe,
-    craftRecipe,
-    formatRecipeCost,
-  };
-})(window);
+export function formatRecipeCostSummary(state, recipe) {
+  return Object.entries(recipe.cost)
+    .map(([itemId, qty]) => {
+      const have = countInventoryItem(state.inventory, itemId);
+      const label = ITEMS[itemId]?.short || itemId;
+      return `${label} ${have}/${qty}`;
+    })
+    .join(' • ');
+}

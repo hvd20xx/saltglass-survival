@@ -1,0 +1,22 @@
+[
+  {
+    "name": "01-hero.jpg",
+    "query": "?shot=hero&seed=42026",
+    "description": "Hero view at dusk-to-storm transition showing the survivor, Health/Hunger/Hydration HUD, objectives, hotbar, built Brazier Beacon and Dew Condenser, pickups, and Glass-Stalker plus Dune Beetle threats."
+  },
+  {
+    "name": "02-night.jpg",
+    "query": "?shot=night&seed=42026",
+    "description": "Nocturnal Glass-Storm showing the dynamic darkness mask, warm Brazier Beacon shelter, fleeing Glass-Stalker, and Arc Ward lightning combat."
+  },
+  {
+    "name": "03-build.jpg",
+    "query": "?shot=build&seed=42026",
+    "description": "Crafting workbench drawer and grid-snapped building ghost preview placing an Arc Ward beside an existing Brazier and Dew Condenser."
+  },
+  {
+    "name": "04-day.jpg",
+    "query": "?shot=day&seed=42026",
+    "description": "Scorching daytime gathering on the Sunken Oasis and Silica Ridge border, harvesting Silica Spires with particles, pickups, and a patrolling Dune Beetle."
+  }
+]
